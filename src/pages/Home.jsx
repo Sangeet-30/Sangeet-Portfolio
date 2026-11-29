@@ -44,8 +44,8 @@ export default function Home() {
       <HeroSection />
       <IntroSection />
 
-      <section className="py-16 sm:py-24 border-b border-[var(--border-subtle)]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-12 sm:py-16 border-b border-[var(--border-subtle)]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-7">
           <SectionHeading
             eyebrow="Flagship Work"
             title="Featured Full-Stack Applications"
@@ -58,16 +58,16 @@ export default function Home() {
             }
           />
 
-          <div className="space-y-10">
-            {crewWeave && <FeaturedProjectSpotlight project={crewWeave} />}
-            {fitTrack && <FeaturedProjectSpotlight project={fitTrack} reversed />}
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {crewWeave && <FeaturedProjectSpotlight project={crewWeave} compact />}
+            {fitTrack && <FeaturedProjectSpotlight project={fitTrack} compact />}
           </div>
         </div>
       </section>
 
-      <SkillsSection />
+      <SkillsSection compactHome />
       <HomeOverviewBriefs />
-      <GitHubSection />
+      <GitHubSection compactHome />
       <ContactCtaSection />
     </>
   );

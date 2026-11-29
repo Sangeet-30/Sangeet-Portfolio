@@ -317,7 +317,7 @@ export const compactProjects = [
     description: 'Centralized hub created and deployed to showcase my development projects.',
     tags: ['HTML5', 'CSS3', 'JavaScript'],
     liveUrl: 'https://sangeet-project-hub.vercel.app/',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/Sangeet-project-hub',
   },
   {
     title: 'Weather App',
@@ -325,7 +325,7 @@ export const compactProjects = [
     description: 'Weather lookup application fetching live conditions and forecast details via external API.',
     tags: ['JavaScript', 'REST API', 'CSS3'],
     liveUrl: 'https://sangeet-30.github.io/JavaScript-API_Projects/weather-app/',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/JavaScript-API_Projects/tree/Sangeet-30/Weather_App',
   },
   {
     title: 'Myntra Clone',
@@ -333,7 +333,7 @@ export const compactProjects = [
     description: 'Frontend shopping application built using React and Redux with product browsing and bag state.',
     tags: ['React', 'Redux', 'JavaScript', 'CSS3'],
     liveUrl: 'https://myntra-frontend-sangeet1.vercel.app',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/React_Projects/tree/Sangeet-30/Myntra-clone',
   },
   {
     title: 'Currency Converter',
@@ -341,7 +341,7 @@ export const compactProjects = [
     description: 'Real-time currency conversion utility using exchange rate API data and instant calculation.',
     tags: ['JavaScript', 'Fetch API', 'HTML5'],
     liveUrl: 'https://sangeet-30.github.io/JavaScript-API_Projects/currency-converter/',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/JavaScript-API_Projects/tree/Sangeet-30/Currency_Converter',
   },
   {
     title: 'React Calculator',
@@ -349,7 +349,7 @@ export const compactProjects = [
     description: 'Interactive calculator built in React with clean state transitions and responsive button layout.',
     tags: ['React', 'JavaScript', 'CSS3'],
     liveUrl: 'https://sangeet-30.github.io/React_Projects/Calculator/',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/React_Projects/tree/Sangeet-30/Calculator',
   },
   {
     title: 'Shopping Website',
@@ -357,7 +357,7 @@ export const compactProjects = [
     description: 'Interactive shopping interface with product cards, filtering and cart updates.',
     tags: ['JavaScript', 'REST API', 'CSS3'],
     liveUrl: 'https://sangeet-30.github.io/JavaScript-API_Projects/shopping-site/',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/JavaScript-API_Projects/tree/Sangeet-30/Shopping_Site',
   },
   {
     title: 'React Todo App',
@@ -365,7 +365,7 @@ export const compactProjects = [
     description: 'Component-driven task manager practicing React hooks, controlled inputs and state updates.',
     tags: ['React', 'Hooks', 'CSS3'],
     liveUrl: 'https://sangeet-30.github.io/React_Projects/Todo-App/',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/React_Projects/tree/Sangeet-30/Todo-App',
   },
   {
     title: 'Rock Paper Scissors',
@@ -373,7 +373,7 @@ export const compactProjects = [
     description: 'Browser game with score tracking, randomized computer moves and instant round feedback.',
     tags: ['JavaScript', 'DOM', 'CSS3'],
     liveUrl: 'https://sangeet-30.github.io/JavaScript-Mini_Projects/rock-paper-scissors/',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/JavaScript-Mini_Projects/tree/Sangeet-30/Rock-Paper-Scissors',
   },
   {
     title: 'Stopwatch',
@@ -381,7 +381,7 @@ export const compactProjects = [
     description: 'Precision timer utility practicing intervals, lap tracking and start/pause/reset controls.',
     tags: ['JavaScript', 'DOM', 'CSS3'],
     liveUrl: 'https://sangeet-30.github.io/JavaScript-Mini_Projects/stopwatch/',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/JavaScript-Mini_Projects/tree/Sangeet-30/Stopwatch',
   },
   {
     title: 'Countdown Timer',
@@ -389,7 +389,7 @@ export const compactProjects = [
     description: 'Event countdown tool computing remaining days, hours, minutes and seconds dynamically.',
     tags: ['JavaScript', 'HTML5', 'CSS3'],
     liveUrl: 'https://sangeet-30.github.io/JavaScript-Mini_Projects/countdown-timer/',
-    githubUrl: 'https://github.com/Sangeet-30',
+    githubUrl: 'https://github.com/Sangeet-30/JavaScript-Mini_Projects/tree/Sangeet-30/Countdown-Timer',
   },
 ];
 
@@ -409,6 +409,13 @@ export const githubRepositories = [
     tags: ['React 19', 'Tailwind CSS 4', 'Node.js', 'Express.js 5', 'MongoDB Atlas'],
     githubUrl: 'https://github.com/Sangeet-30/FitTrack-performance-lab',
     liveUrl: 'https://fit-track-performance-lab.vercel.app/',
+  },
+  {
+    name: 'Sangeet-Portfolio',
+    description:
+      'Personal developer portfolio built with React 19, Vite, Tailwind CSS 4, and Motion showcasing projects, case studies, skills, certifications, and PDF resume.',
+    tags: ['React 19', 'Vite', 'Tailwind CSS 4', 'React Router', 'Motion'],
+    githubUrl: 'https://github.com/Sangeet-30/Sangeet-Portfolio',
   },
   {
     name: 'Full-Stack-Todo-App',

@@ -15,11 +15,38 @@ export function useResumeModal() {
 
 export default function MainLayout() {
   const [resumePreviewOpen, setResumePreviewOpen] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+
+    const targetId = hash.slice(1);
+    const tryScroll = () => {
+      const element = document.getElementById(targetId);
+      if (element) {
+        if (typeof element.scrollIntoView === 'function') {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return true;
+      }
+      return false;
+    };
+
+    if (tryScroll()) return undefined;
+
+    let attempts = 0;
+    const intervalId = window.setInterval(() => {
+      attempts += 1;
+      if (tryScroll() || attempts >= 20) {
+        window.clearInterval(intervalId);
+      }
+    }, 50);
+
+    return () => window.clearInterval(intervalId);
+  }, [pathname, hash]);
 
   return (
     <ResumeModalContext.Provider value={{ openResumePreview: () => setResumePreviewOpen(true) }}>

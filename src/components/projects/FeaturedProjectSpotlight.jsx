@@ -4,12 +4,112 @@ import { ArrowUpRight, BookOpen, Check, Expand, Github } from 'lucide-react';
 import Button from '../ui/Button';
 import LightboxModal from '../common/LightboxModal';
 
-export default function FeaturedProjectSpotlight({ project, reversed = false }) {
+export default function FeaturedProjectSpotlight({
+  project,
+  reversed = false,
+  compact = false,
+}) {
   const shouldReduceMotion = useReducedMotion();
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const isFitTrack = project.id === 'fittrack-pro';
   const accentColor = project.brandAccent || '#8B5CF6';
+
+  if (compact) {
+    const visibleTech = project.techStack.slice(0, 4);
+    const extraTechCount = Math.max(0, project.techStack.length - visibleTech.length);
+
+    return (
+      <>
+        <motion.article
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="group flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 sm:p-5 shadow-[var(--shadow-card)] transition-colors hover:border-[var(--accent-primary)]/45"
+        >
+          <div className="space-y-3.5">
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(0)}
+              aria-label={`Inspect ${project.title} showcase screenshots`}
+              className="relative block w-full overflow-hidden rounded-xl border border-white/10 text-left cursor-pointer focus-visible:outline-2"
+              style={{ backgroundColor: project.brandSurface || '#0B0B12' }}
+            >
+              <img
+                src={project.showcaseImage}
+                alt={`${project.title} — ${project.category} showcase`}
+                loading="lazy"
+                className="w-full aspect-video object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <span
+                className="absolute top-2.5 left-2.5 rounded-md px-2 py-0.5 text-[11px] font-bold tracking-wider text-white"
+                style={{ backgroundColor: accentColor }}
+              >
+                PROJECT {project.number}
+              </span>
+              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-black/75 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md border border-white/15">
+                <Expand className="w-3 h-3" aria-hidden="true" />
+                {project.screenshots.length} shots
+              </span>
+            </button>
+
+            <div className="space-y-1.5">
+              <div>
+                <h3 className="font-display text-lg sm:text-xl font-bold text-[var(--text-primary)]">
+                  {project.title}
+                </h3>
+                <p className="text-xs font-medium mt-0.5" style={{ color: accentColor }}>
+                  {project.category}
+                </p>
+              </div>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">
+                {project.shortDescription}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {visibleTech.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)]"
+                >
+                  {tech}
+                </span>
+              ))}
+              {extraTechCount > 0 && (
+                <span className="rounded-md border border-dashed border-[var(--border-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                  +{extraTechCount} more
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2">
+            <Button to={project.route} variant="primary" size="sm">
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              Case Study
+            </Button>
+            <Button href={project.liveUrl} target="_blank" variant="secondary" size="sm">
+              Live Demo
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Button>
+            <Button href={project.githubUrl} target="_blank" variant="secondary" size="sm">
+              <Github className="w-3.5 h-3.5" aria-hidden="true" />
+              GitHub
+            </Button>
+          </div>
+        </motion.article>
+
+        <LightboxModal
+          items={project.screenshots}
+          currentIndex={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onNavigate={setLightboxIndex}
+        />
+      </>
+    );
+  }
 
   return (
     <>

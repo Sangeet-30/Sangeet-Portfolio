@@ -1,4 +1,5 @@
 import {
+  Bot,
   Braces,
   Cloud,
   Code2,
@@ -14,6 +15,7 @@ import {
   Server,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   Terminal,
   Zap,
 } from 'lucide-react';
@@ -46,6 +48,11 @@ const iconBadgeMap = {
   github: { Icon: Code2, color: '#A1A1AA' },
   vscode: { Icon: Terminal, color: '#007ACC' },
   vite: { Icon: Zap, color: '#646CFF' },
+  eslint: { Icon: ShieldCheck, color: '#4B32C3' },
+  vitest: { Icon: Zap, color: '#6E9F18' },
+  chatgpt: { Icon: Bot, color: '#10A37F' },
+  gemini: { Icon: Sparkles, color: '#4285F4' },
+  antigravity: { Icon: Sparkles, color: '#8B5CF6' },
   python: { Icon: Terminal, color: '#3776AB' },
   dsa: { Icon: Cpu, color: '#8B5CF6' },
 };

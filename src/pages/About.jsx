@@ -144,7 +144,7 @@ export default function About() {
       </section>
 
       <CareerJourneySection />
-      <SkillsSection />
+      <SkillsSection id="skills" />
     </>
   );
 }

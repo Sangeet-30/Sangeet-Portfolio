@@ -45,10 +45,33 @@ describe('SANGEET.DEV Portfolio Routes and Core Interactions', () => {
     expect(screen.getAllByText(/CrewWeave/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Diploma/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Tech-Manthan/i).length).toBeGreaterThan(0);
-    expect(document.querySelector('img[src="/assets/projects/fittrack/workouts.jpg"]')).toBeInTheDocument();
-    expect(document.querySelector('img[src="/assets/projects/crewweave/kanban.jpg"]')).toBeInTheDocument();
+    expect(
+      document.querySelector('img[src="/assets/projects/fittrack/fittrack-showcase.jpg"]')
+    ).toBeInTheDocument();
+    expect(
+      document.querySelector('img[src="/assets/projects/crewweave/crewweave-showcase.jpg"]')
+    ).toBeInTheDocument();
     expect(screen.queryByText(/Additional Full-Stack & Backend Projects/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/9312621237/)).not.toBeInTheDocument();
+
+    // Homepage featured repos show 2 compact cards with an All Repositories link and no View More button
+    expect(screen.queryByText('Sangeet-Portfolio')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /view more repositories/i })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href="/projects#github-repos"]')).toBeInTheDocument();
+
+    // Homepage Skills & Experience sections render as compact showcases across all 8 skill categories
+    expect(document.querySelector('a[href="/about#skills"]')).toBeInTheDocument();
+    expect(document.querySelector('a[href="/experience"]')).toBeInTheDocument();
+    expect(document.querySelector('a[href="/certifications"]')).toBeInTheDocument();
+    expect(screen.getByText('Authentication & Security')).toBeInTheDocument();
+    expect(screen.getByText('AI & Coding Tools')).toBeInTheDocument();
+    expect(screen.getByText('ChatGPT')).toBeInTheDocument();
+    expect(screen.getByText('Gemini')).toBeInTheDocument();
+    expect(screen.getByText('Antigravity')).toBeInTheDocument();
+    expect(screen.getByText('VS Code')).toBeInTheDocument();
+    expect(screen.getByText('Programming & Core')).toBeInTheDocument();
+    expect(screen.queryByText(/Full Stack Details/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Applied in:/i)).not.toBeInTheDocument();
 
     const pdfLinks = document.querySelectorAll(
       'a[href="/assets/resume/Sangeet-Full-Stack-Developer-Resume.pdf"]'
@@ -162,10 +185,23 @@ describe('SANGEET.DEV Portfolio Routes and Core Interactions', () => {
     renderAt('/projects');
     const heading = await screen.findAllByText(/Selected Projects & Case Studies/i);
     expect(heading.length).toBeGreaterThan(0);
+    expect(document.querySelector('img[src="/assets/projects/fittrack/workouts.jpg"]')).toBeInTheDocument();
+    expect(document.querySelector('img[src="/assets/projects/crewweave/kanban.jpg"]')).toBeInTheDocument();
     expect(document.querySelector('img[src="/assets/projects/todoflow/todoflow-home.png"]')).toBeInTheDocument();
     expect(document.querySelector('img[src="/assets/projects/airbnb/airbnb-home.jpg"]')).toBeInTheDocument();
     expect(document.querySelector('a[href="https://sangeet-project-hub.vercel.app/"]')).toBeInTheDocument();
     expect(document.querySelector('a[href="https://myntra-frontend-sangeet1.vercel.app"]')).toBeInTheDocument();
+    expect(
+      document.querySelector('a[href="https://github.com/Sangeet-30/Sangeet-Portfolio"]')
+    ).toBeInTheDocument();
+    expect(
+      document.querySelector('a[href="https://github.com/Sangeet-30/Sangeet-project-hub"]')
+    ).toBeInTheDocument();
+    expect(
+      document.querySelector(
+        'a[href="https://github.com/Sangeet-30/JavaScript-Mini_Projects/tree/Sangeet-30/Countdown-Timer"]'
+      )
+    ).toBeInTheDocument();
     expect(screen.queryByText(/Amazon Clone/i)).not.toBeInTheDocument();
 
     const titles = Array.from(document.querySelectorAll('h4')).map((el) => el.textContent);
@@ -212,6 +248,8 @@ describe('SANGEET.DEV Portfolio Routes and Core Interactions', () => {
   it('orders Career Journey from Current down to Diploma and omits phone number on /contact', async () => {
     renderAt('/about');
     await screen.findByText(/More About Me\./i);
+    expect(screen.getAllByText(/Applied in:/i).length).toBeGreaterThan(0);
+    expect(screen.getByText('Vitest')).toBeInTheDocument();
     const journeyHeadings = Array.from(document.querySelectorAll('ol h3')).map(
       (el) => el.textContent
     );
