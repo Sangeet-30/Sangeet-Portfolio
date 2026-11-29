@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-main: #FAFAFC;
+  --bg-secondary: #F1F0F7;
+  --bg-card: #FFFFFF;
+  --accent-primary: #7C3AED;
+  --accent-secondary: #2563EB;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --border-subtle: #E4E4E7;
+  --surface-glass: rgba(255, 255, 255, 0.8);
+  --shadow-card: 0 12px 32px -12px rgba(24, 24, 27, 0.08);
+  color-scheme: light;
+}
+
+:root.dark,
+[data-theme="dark"] {
+  --bg-main: #09090F;
+  --bg-secondary: #101019;
+  --bg-card: #171522;
+  --accent-primary: #8B5CF6;
+  --accent-secondary: #3B82F6;
+  --text-primary: #F8FAFC;
+  --text-secondary: #A1A1AA;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --surface-glass: rgba(16, 16, 25, 0.78);
+  --shadow-card: 0 20px 44px -20px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Geist', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Sora', 'Geist', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.text-gradient-brand {
+  background-image: linear-gradient(120deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.fluid-hero-title {
+  font-size: clamp(2rem, 4.8vw, 4.1rem);
+  line-height: 1.07;
+}
+
+.fluid-section-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

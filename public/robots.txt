@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Sitemap directive is emitted during production build once VITE_SITE_URL is configured

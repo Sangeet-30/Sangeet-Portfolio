@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SANGEET.DEV | Full Stack Developer | MERN Stack</title>
+    <meta
+      name="description"
+      content="Portfolio of Sangeet, a Full Stack Developer building modern web applications using React, Node.js, Express.js and MongoDB. Explore projects, skills and experience."
+    />
+    <meta name="author" content="Sangeet" />
+    <meta name="theme-color" content="#09090F" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SANGEET.DEV | Full Stack Developer | MERN Stack" />
+    <meta
+      property="og:description"
+      content="Portfolio of Sangeet, a Full Stack Developer building modern web applications using React, Node.js, Express.js and MongoDB. Explore projects, skills and experience."
+    />
+    <meta property="og:image" content="/assets/profile/sangeet-profile.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SANGEET.DEV | Full Stack Developer | MERN Stack" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Sangeet, a Full Stack Developer building modern web applications using React, Node.js, Express.js and MongoDB."
+    />
+    <meta name="twitter:image" content="/assets/profile/sangeet-profile.png" />
+    <link rel="icon" type="image/svg+xml" href="/assets/branding/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('sangeet-theme');
+          var prefersLight =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : prefersLight && !prefersDark
+                ? 'light'
+                : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(theme);
+          root.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#09090F' : '#FAFAFC');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
