@@ -2,13 +2,14 @@
 
 Personal developer portfolio of **Sangeet** — a Full Stack Developer (MERN Stack) based in New Delhi, India, focused on building responsive, scalable web applications with React, Node.js, Express.js, and MongoDB.
 
+[![Live Demo](https://img.shields.io/badge/Live_Portfolio-Vercel-000000?logo=vercel&logoColor=white)](https://sangeet-portfolio-one.vercel.app/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8B5CF6.svg)](LICENSE)
 
+- **Live Preview:** [sangeet-portfolio-one.vercel.app](https://sangeet-portfolio-one.vercel.app/)
 - **Repository:** [github.com/Sangeet-30/Sangeet-Portfolio](https://github.com/Sangeet-30/Sangeet-Portfolio)
-- **Live Portfolio:** Configured via `VITE_SITE_URL` upon deployment *(uses Vercel's production URL automatically when deployed on Vercel)*
 - **GitHub:** [github.com/Sangeet-30](https://github.com/Sangeet-30)
 - **LinkedIn:** [linkedin.com/in/sangeet-a62094255](https://www.linkedin.com/in/sangeet-a62094255/)
 
@@ -194,7 +195,7 @@ Configured for **Vercel** via [`vercel.json`](vercel.json):
 
 1. Import `Sangeet-30/Sangeet-Portfolio` in Vercel with Framework Preset **Vite**.
 2. Keep Build Command `npm run build` and Output Directory `dist`.
-3. Configure `VITE_SITE_URL` (e.g., your production Vercel or custom domain URL) and optionally `VITE_FORMSPREE_ENDPOINT` in Vercel Project Settings → Environment Variables.
+3. Configure `VITE_SITE_URL` (e.g., `https://sangeet-portfolio-one.vercel.app`) and optionally `VITE_FORMSPREE_ENDPOINT` in Vercel Project Settings → Environment Variables.
 4. Direct visits and browser refreshes on nested routes (such as `/projects/crewweave` or `/certifications`) are routed to `/index.html` via [`vercel.json`](vercel.json), alongside cache-control headers for `/assets/*` and `/assets/resume/*`.
 
 ---
